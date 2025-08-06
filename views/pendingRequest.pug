@@ -1,0 +1,139 @@
+extends layout
+
+block content
+  head
+    meta(charset="UTF-8")
+    title Manager Dashboard
+    link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css", rel="stylesheet")
+    link(rel="stylesheet", href="/styles/Manager-dashboard.css")
+
+  body
+    #brooder-manager.container-fluid.py-4
+      h1.text-center.mb-4 Brooder Manager Dashboard
+
+      // Display error message
+      if error
+        .alert.alert-danger.text-center= error
+
+      // Export Reports
+      h4 Export Reports
+      .mb-4
+        each btn in ['Pending Requests', 'Approved Requests', 'Dispatched Orders', 'Canceled Orders', 'Total Farmers', 'Recent Chick Requests']
+          button.btn.btn-outline-primary.me-2= btn
+
+      // Chick Requests
+      h4 Chick Requests
+      if orders && orders.length
+        table.table.table-bordered.mb-5
+          thead
+            tr
+              each th in ['Farmer', 'Type', 'Category', 'Quantity', 'Farmer Type', 'Date Requested', 'Status', 'Actions']
+                th= th
+          tbody#requestTable
+            each request in orders
+              tr
+                td= request.user ? request.user.name : 'N/A'
+                td= request.chickType || 'N/A'
+                td= request.category || 'N/A'
+                td= request.quantity || 'N/A'
+                td= request.farmerType || 'N/A'
+                td
+                  if request.dateRequests && request.dateRequests instanceof Date && !isNaN(request.dateRequests)
+                    = request.dateRequests.toLocaleDateString()
+                  else
+                    | N/A
+                td(class=`text-${request.status === 'approved' ? 'success' : request.status === 'rejected' ? 'danger' : 'warning'}`)= request.status || 'N/A'
+                td
+                  form(action=`/manager/requests/approve/${request._id}` method="POST" style="display:inline")
+                    button.btn.btn-sm.btn-primary(type="submit") Approve
+                  form(action=`/manager/requests/reject/${request._id}` method="POST" style="display:inline")
+                    button.btn.btn-sm.btn-danger.ms-1(type="submit") Reject
+      else
+        .alert.alert-info.text-center No requests submitted yet.
+
+      //  Pending Chick Requests 
+      h4.mt-5.text-primary Pending Chick Requests
+      if error
+        .alert.alert-danger.text-center= error
+      if requests && requests.length
+        table.table.table-bordered
+          thead
+            tr
+              each th in ['Farmer', 'Type', 'Category', 'Quantity', 'Farmer Type', 'Date Requested', 'Status', 'Actions']
+                th= th
+          tbody
+            each request in requests
+              tr
+                td= request.user ? request.user.name : 'N/A'
+                td= request.chickType || 'N/A'
+                td= request.category || 'N/A'
+                td= request.quantity || 'N/A'
+                td= request.farmerType || 'N/A'
+                td
+                  if request.dateRequests && request.dateRequests instanceof Date && !isNaN(request.dateRequests)
+                    = request.dateRequests.toLocaleDateString()
+                  else
+                    | N/A
+                td(class=`text-${request.status === 'approved' ? 'success' : request.status === 'rejected' ? 'danger' : 'warning'}`)= request.status || 'N/A'
+                td
+                  form(action=`/manager-dashboard/requests/approve/${request._id}` method="POST" style="display:inline")
+                    button.btn.btn-sm.btn-primary(type="submit") Approve
+                  form(action=`/manager-dashboard/requests/reject/${request._id}` method="POST" style="display:inline")
+                    button.btn.btn-sm.btn-danger.ms-1(type="submit") Reject
+      else
+        .alert.alert-info.text-center No pending requests available.
+
+      // Feed Orders
+      h4.mt-5 Feed Orders
+      if feedOrders && feedOrders.length
+        table.table.table-bordered.mb-5
+          thead.table-light
+            tr
+              th Farmer
+              th Feed
+              th Number of bags
+              th Amount Paid (UGX)
+              th Amount Due (UGX)
+              th Date Requested
+          tbody#feedOrderTable
+            each order in feedOrders
+              tr
+                td= order.user ? order.user.name : 'N/A'
+                td= order.feedType || 'N/A'
+                td= order.quantity || 'N/A'
+                td= order.amountPaid || '0'
+                td= order.amountDue || '0'
+                td
+                  if order.dateRequests && order.dateRequests instanceof Date && !isNaN(order.dateRequests)
+                    = order.dateRequests.toLocaleDateString()
+                  else
+                    | N/A
+      else
+        .alert.alert-info.text-center No feed orders available yet.
+
+      // Chick Stock Overview
+      h4 Chick Stock Overview
+      if stock && stock.length
+        table.table.table-bordered.mb-5
+          thead
+            tr
+              each th in ['Category', 'Type', 'Quantity', 'Age (Days)', 'Date Added']
+                th= th
+          tbody
+            each item in stock
+              tr
+                td= item.category || 'N/A'
+                td= item.type || 'N/A'
+                td= item.quantity || 'N/A'
+                td= item.age || '0'
+                td
+                  if item.dateAdded && item.dateAdded instanceof Date && !isNaN(item.dateAdded)
+                    = item.dateAdded.toLocaleDateString()
+                  else
+                    | N/A
+      else
+        .alert.alert-info.text-center No stock records yet.
+
+  // Scripts
+  script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js")
+  script(src="/js/Manager-dashboard.js")

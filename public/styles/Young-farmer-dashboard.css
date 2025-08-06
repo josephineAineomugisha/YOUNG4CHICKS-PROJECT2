@@ -1,0 +1,59 @@
+/* Young Farmer Styles */
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  h1 {
+    color: #146c43;
+    font-weight: 600;
+  }
+  
+  .card {
+    border-left: 5px solid #20c997;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1rem;
+  }
+  
+  form .form-label {
+    font-weight: 500;
+  }
+  
+  input,
+  select,
+  textarea {
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    padding: 8px;
+    width: 100%;
+  }
+  
+  .btn {
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-weight: 500;
+  }
+  
+  .table {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  
+  .table thead {
+    background-color: #f1f1f1;
+  }
+  
+  .table td[colspan] {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+  }
+  
+  .dashboard-section {
+    display: block;
+  }
+  

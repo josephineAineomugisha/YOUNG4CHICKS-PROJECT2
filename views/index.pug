@@ -1,0 +1,43 @@
+extends layout
+
+block content 
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Young4ChickS
+  link(rel='stylesheet' href='../styles/index.css')
+  link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css' rel='stylesheet' integrity='sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH' crossorigin='anonymous')
+
+  header
+    h1 Young4ChickS
+    p Empowering Urban Youth Through Poultry Farming
+
+  nav
+    a(href='/login') Logout
+    a(href='/dashboard') Dashboard
+
+  .hero
+    h1 Start Your Chicken Farming Journey Today
+    p
+      | Young4ChickS helps youth between 18&ndash;30 engage in poultry through chick provision and feed support.
+    .buttons
+      a(href='/login') Login
+      a(href='#roles') Learn More
+
+  section#roles
+    h2(style='text-align: center; margin-bottom: 2rem') System Roles
+    .roles
+      .card
+        h3 Brooder Manager
+        p Updates chick stock, approves farmer requests, and tracks distributions.
+      .card
+        h3 Sales Rep
+        p Receives call-in requests, updates sales records, and handles communications.
+      .card
+        h3 Young Farmer
+        p Request chicks online, view approvals, and receive feed support after 2 months.
+
+  
+  footer &copy; 2025 Young4ChickS &ndash; Empowering Youth in Poultry
+
+  script(src='../js/index.js')
+  script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js' integrity='sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz' crossorigin='anonymous')

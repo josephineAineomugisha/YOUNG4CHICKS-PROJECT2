@@ -1,0 +1,95 @@
+extends layout
+
+block content
+  head
+    meta(charset="UTF-8")
+    title Young Farmer Dashboard 
+    link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css", rel="stylesheet")
+    link(rel="stylesheet", href="/styles/Young-farmer-dashboard.css")
+
+  body
+    #young-farmer.container-fluid.py-4
+      h1.text-center.mb-4 Young Farmer Dashboard
+
+      // Display error message
+      if error
+        .alert.alert-danger.text-center= error
+
+      // Status Cards
+      .row.mb-4
+        .col-md-6
+          .card.text-bg-info
+            .card-body
+              h5 Your Total Requests
+              p.fs-4#totalRequests= myChickRequests.length + myFeedRequests.length
+        .col-md-6
+          .card.text-bg-success
+            .card-body
+              h5 Approved Chick Deliveries
+              p.fs-4#approvedCount= myChickRequests.filter(req => req.status === 'approved').length
+
+      // Chick Request Form
+      h4 Request for Chicks
+      form#chickRequestForm.row.g-3.mb-5(method="POST" action="/Young-farmer-dashboard/chick-request")
+        .col-md-4
+          label.form-label(for="chickType") Chick Type
+          select.form-select#chickType(required name="chickType")
+            option(value="") Select type
+            option(value="Layer") Layer
+            option(value="Broiler") Broiler
+        .col-md-2
+          label.form-label(for="quantity") Quantity
+          input#quantity.form-control(type="number", min="100", max="500", required name="quantity")
+        .col-md-3
+          label.form-label(for="category") Category
+          select#category.form-select(required name="category")
+            option(value="Local") Local
+            option(value="Exotic") Exotic
+        .col-md-3
+          label.form-label(for="pickupDate") Preferred Pickup Date
+          input#pickupDate.form-control(type="date", required name="pickupDate")
+        .col-md-3
+          label.form-label(for="farmerType") Farmer Type
+          select#farmerType.form-select(required name="farmerType")
+            option(value="Starter") Starter (Max 100)
+            option(value="Returning") Returning (Up to 500)
+        .col-12
+          label.form-label(for="comments") Additional Comments
+          textarea#comments.form-control(rows="2" name="comments")
+        .col-12
+          button.btn.btn-primary(type="submit") Submit Request
+
+      // Request History
+      h4 Your Request History
+      if myChickRequests.length > 0 || myFeedRequests.length > 0
+        table.table.table-bordered.mb-5
+          thead.table-light
+            tr
+              th Type
+              th Category
+              th Quantity
+              th Farmer Type
+              th Pickup Date
+              th Status
+              th Submitted
+          tbody
+            each request in [...myChickRequests, ...myFeedRequests].sort((a,b) => b.dateRequests - a.dateRequests)
+              tr
+                td= request.chickType || 'Feed'
+                td= request.category || 'N/A'
+                td= request.quantity
+                td= request.farmerType || 'N/A'
+                td
+                  // Safely handle pickupDate
+                  if request.pickupDate && request.pickupDate instanceof Date && !isNaN(request.pickupDate)
+                    = request.pickupDate.toLocaleDateString()
+                  else
+                    | N/A
+                td(class=`text-${request.status === 'approved' ? 'success' : request.status === 'rejected' ? 'danger' : 'warning'}`)= request.status
+                td= request.dateRequests.toLocaleString()
+      else
+        .alert.alert-info.text-center No requests submitted yet.
+
+    // Scripts
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js")
+    script(src="/js/Young-farmer-dashboard.js")

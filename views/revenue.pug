@@ -1,0 +1,19 @@
+extends layout
+
+block content
+  .container.mt-4
+    h2 Revenue Summary
+
+    .row.text-center.mt-4
+      .col-md-4
+        .card.p-3.shadow-sm
+          h5 Total Revenue
+          h3.text-success #{revenue.total.toLocaleString()} UGX
+      .col-md-4
+        .card.p-3.shadow-sm
+          h5 Feed Sales
+          h3.text-primary #{revenue.feedSales.toLocaleString()} UGX
+      .col-md-4
+        .card.p-3.shadow-sm
+          h5 Chick Sales
+          h3.text-warning #{revenue.chickSales.toLocaleString()} UGX

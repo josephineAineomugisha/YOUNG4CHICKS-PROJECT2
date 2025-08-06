@@ -1,0 +1,131 @@
+extends layout
+
+block content
+  head
+    meta(charset="UTF-8")
+    title Young Farmer - Sales Representative Dashboard
+    link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css", rel="stylesheet")
+    link(rel="stylesheet", href="/styles/SaleRep-dashboard.css")
+
+  #sales-rep.container-fluid.py-4
+    h1.text-center.mb-4 Sales Representative Dashboard
+    
+    // Stats Cards Section
+    .row.mb-4
+      .col-md-4
+        .card.text-bg-primary
+          .card-body
+            h5 Total Farmers
+            p.fs-4#totalFarmers= farmers.length
+      .col-md-4
+        .card.text-bg-success
+          .card-body
+            h5 Chick Orders
+            p.fs-4#chickOrders= chickRequests.filter(r => r.status !== 'rejected').length
+      .col-md-4
+        .card.text-bg-warning
+          .card-body
+            h5 Feed Orders
+            p.fs-4#feedOrders= feedRequests.filter(r => r.status !== 'rejected').length
+
+    // Farmer List Section
+    h4 All Farmers
+    table.table.table-bordered.mb-5
+      thead.table-light
+        tr
+          th Name
+          th Email
+          th Phone
+          th Address
+          th Actions
+      tbody
+        if farmers && farmers.length > 0
+          each farmer in farmers
+            tr
+              td= farmer.fullName
+              td= farmer.email
+              td= farmer.phone || 'N/A'
+              td= farmer.address || 'N/A'
+              td
+                a.btn.btn-sm.btn-info(href=`/salesrep/farmers/${farmer._id}`) View Details
+        else
+          tr.text-muted
+            td(colspan="5").text-center No farmers registered yet.
+
+    // Chick Requests Section
+    h4 Chick Requests
+    table.table.table-bordered.mb-5
+      thead.table-light
+        tr
+          th Farmer
+          th Quantity
+          th Date Requested
+          th Status
+          th Actions
+      tbody
+        if chickRequests && chickRequests.length > 0
+          each request in chickRequests
+            tr(class=request.status === 'rejected' ? 'table-danger' : request.status === 'approved' ? 'table-success' : '')
+              td= request.user.fullName
+              td= request.quantity
+              td= new Date(request.createdAt).toLocaleDateString()
+              td
+                span.badge(class={
+                  'bg-success': request.status === 'approved',
+                  'bg-warning': request.status === 'pending',
+                  'bg-danger': request.status === 'rejected'
+                })= request.status
+              td
+                form(action=`/salesrep/requests/chick/${request._id}`, method="POST")
+                  if request.status === 'pending'
+                    button.btn.btn-sm.btn-success(type="submit", name="action", value="approve") Approve
+                    button.btn.btn-sm.btn-danger.ms-1(type="submit", name="action", value="reject") Reject
+                  else
+                    button.btn.btn-sm.btn-info(type="submit", name="action", value="pending") Reset
+        else
+          tr.text-muted
+            td(colspan="5").text-center No chick requests yet
+
+    // Feed Requests Section
+    h4 Feed Requests
+    table.table.table-bordered.mb-5
+      thead.table-light
+        tr
+          th Farmer
+          th Quantity (kg)
+          th Type
+          th Date Requested
+          th Status
+          th Actions
+      tbody
+        if feedRequests && feedRequests.length > 0
+          each request in feedRequests
+            tr(class=request.status === 'rejected' ? 'table-danger' : request.status === 'approved' ? 'table-success' : '')
+              td= request.user.fullname
+              td= request.quantity
+              td= request.feedType || 'Standard'
+              td= new Date(request.createdAt).toLocaleDateString()
+              td
+                span.badge(class={
+                  'bg-success': request.status === 'approved',
+                  'bg-warning': request.status === 'pending',
+                  'bg-danger': request.status === 'rejected'
+                })= request.status
+              td
+                form(action=`/salesrep/requests/feed/${request._id}`, method="POST")
+                  if request.status === 'pending'
+                    button.btn.btn-sm.btn-success(type="submit", name="action", value="approve") Approve
+                    button.btn.btn-sm.btn-danger.ms-1(type="submit", name="action", value="reject") Reject
+                  else
+                    button.btn.btn-sm.btn-info(type="submit", name="action", value="pending") Reset
+        else
+          tr.text-muted
+            td(colspan="6").text-center No feed requests yet
+
+    if message
+      .alert.alert-success= message
+    if error
+      .alert.alert-danger= error
+
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js")
+    script(src="/js/SalesRep-dashboard.js")

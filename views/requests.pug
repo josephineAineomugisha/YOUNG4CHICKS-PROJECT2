@@ -1,0 +1,55 @@
+extends layout
+
+block content
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Young4ChickS
+  link(rel='stylesheet' href='../styles/index.css')
+  link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css' rel='stylesheet' integrity='sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH' crossorigin='anonymous')
+
+  .container.mt-4
+    h2 Chicks & Feeds Requests
+
+    // Chick Orders Table
+    h4.mt-5 Chick Orders
+    table.table.table-striped
+      thead
+        tr
+          th Farmer
+          th Chick Type
+          th Quantity
+          th Date
+          th Status
+          th Actions
+      tbody
+        each order in chickOrders
+          tr
+            td= order.user.name
+            td= order.type
+            td= order.quantity
+            td= order.dateRequested.toDateString()
+            td
+              span.badge(class=`bg-${order.status === 'pending' ? 'warning' : order.status === 'approved' ? 'success' : 'danger'}`)= order.status
+            td
+              button.btn.btn-sm.btn-primary Update
+
+    // Feed Orders Table
+    h4.mt-5 Feed Orders
+    table.table.table-bordered
+      thead
+        tr
+          th Farmer
+          th Type
+          th Bags
+          th Amount Paid
+          th Amount Due
+          th Date
+      tbody
+        each request in feedOrders
+          tr
+            td= request.user.name
+            td= request.type
+            td= request.bags
+            td= request.amountPaid.toLocaleString()
+            td= request.amountDue.toLocaleString()
+            td= request.dateRequested.toDateString()

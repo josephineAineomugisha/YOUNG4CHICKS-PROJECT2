@@ -1,0 +1,99 @@
+doctype html
+head
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  style.
+    table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 60%;
+    }
+    td, th {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 5px;
+    }
+    tr:nth-child(even) {
+    background-color: #dddddd;
+    }
+h2 Sales Representatives List
+table
+  thead 
+    tr
+        th Full Name
+        th Email
+        th Contact
+        th Role
+        th Update
+        th Delete
+  tbody
+    if users.length
+     each user in users
+       if user.role == "SalesRep"
+         tr
+            td #{user.fullname}
+            td #{user.email}
+            td #{user.phone_number}
+            td #{user.role}
+            td 
+              a.btn.btn-primary.btn-block(href="/updateUser/"+user._id) Update
+            td
+              form(method="Post" action="/deleteUser")
+                input(type="hidden" name="id" value=user._id)
+                button.btn.btn-danger.btn-block(type="submit") Delete
+
+br
+br
+h2 Managers List
+table
+  thead 
+    tr
+        th Full Name
+        th Email
+        th Contact
+        th Role
+        th Update
+        th Delete
+  tbody
+    if users.length
+     each user in users
+      if user.role == "BrooderManager"
+          tr
+              td #{user.fullname}
+              td #{user.email}
+              td #{user.phone_number}
+              td #{user.role}
+              td 
+                a.btn.btn-primary.btn-block(href="/updateUser/"+user._id) Update
+              td
+                form(method="Post" action="/deleteUser")
+                input(type="hidden" name="id" value=user._id)
+                button.btn.btn-danger.btn-block(type="submit") Delete
+              
+
+br
+br
+h2 Farmers List
+table
+  thead 
+    tr
+        th Full Name
+        th Email
+        th Contact
+        th Role
+        th Update
+        th Delete
+  tbody
+    if users.length
+     each user in users
+      if user.role == "YoungFarmer"
+          tr
+              td #{user.fullname}
+              td #{user.email}
+              td #{user.phone_number}
+              td #{user.role}
+              td
+                a.btn.btn-primary.btn-block(href="/updateUser/"+user._id) Update
+              td
+                form(method="Post" action="/deleteUser")
+                input(type="hidden" name="id" value=user._id)
+                button.btn.btn-danger.btn-block(type="submit") Delete

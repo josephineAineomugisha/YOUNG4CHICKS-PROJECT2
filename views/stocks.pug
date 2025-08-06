@@ -1,0 +1,53 @@
+extends layout
+
+block content
+  .container.mt-4
+    h2.mb-4 Stock Overview
+
+    // Chick Stock Table
+    h4.mb-3 Chick Stock
+    table.table.table-bordered.table-striped
+      thead
+        tr
+          th Category
+          th Type
+          th Quantity
+          th Available
+          th Age (Days)
+          th Date Added
+      tbody
+        if chickStock.length
+          each item in chickStock
+            tr
+              td= item.category
+              td= item.type
+              td= item.quantity
+              td= item.available
+              td= item.age
+              td= item.dateAdded.toDateString()
+        else
+          tr
+            td(colspan="6").text-center.text-muted No chick stock available
+
+    // Feeds Stock Table
+    h4.mt-5.mb-3 Feed Stock
+    table.table.table-bordered.table-hover
+      thead
+        tr
+          th Feed Type
+          th Category
+          th Quantity (Bags)
+          th Available
+          th Date Added
+      tbody
+        if feedStock.length
+          each feed in feedStock
+            tr
+              td= feed.type
+              td= feed.category
+              td= feed.quantity
+              td= feed.available
+              td= feed.dateAdded.toDateString()
+        else
+          tr
+            td(colspan="5").text-center.text-muted No feed stock available

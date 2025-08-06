@@ -1,0 +1,34 @@
+extends layout 
+
+block content 
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Signup - Young4ChickS
+    link(rel="stylesheet", href="../styles/signup.css")
+
+    body
+    .signup-box
+      form(action="/signup" method='post') 
+        h2 Create Account
+        input(type="text" id="name" name="fullName" placeholder="Full Name")
+        input(type="tel" id="phone" name="phone" placeholder="Phone Number +256")
+        input(type="number" id="age" name="age" placeholder="Age btn20 & 30" min="10")
+        input(type="text" id="nin" name="nin" placeholder="NIN (National ID Number)")
+        input(type="email" id="email" name="email" placeholder="email example@gmail.com")
+        input(type="password" id="password" name="password" placeholder="Password 1234")
+
+        select(id="role" name="role")
+          option(value="") Select Role
+          option(value="BrooderManager") Brooder Manager
+          option(value="SalesRep") Sales Rep
+          option(value="YoungFarmer") Young Farmer
+
+        button( type='submit' onclick="signup()") Sign Up
+
+        #signup-msg.msg
+
+      .link-login
+        | Already have an account?
+        a(href="../login") Login here
+
+    script(src="../js/signup.js")

@@ -1,0 +1,31 @@
+extends layout
+
+block content
+  meta(charset="UTF-8")
+  meta(name="viewport", content="width=device-width, initial-scale=1.0")
+  title Login - Young4ChickS
+  link(rel="stylesheet", href="/styles/login.css")
+
+  .login-box
+    h2 Login
+
+    form.form-group(action="/login" method="post")
+      select#role(name="role" required)
+        option(value="") Select Role
+        option(value="BrooderManager") Brooder Manager
+        option(value="SalesRep") Sales Rep
+        option(value="YoungFarmer") Young Farmer
+
+      input#email(type="text" name="email" placeholder="email example @gmail.com" required)
+      input#password(type="password" name="password" placeholder="Password" required)
+
+      button.login-btn(type="submit") Login
+
+
+    #login-msg.msg
+
+    .link-signup
+      | Don't have an account?
+      a(href="/signup") Sign up here
+
+  script(src="/js/login.js")
